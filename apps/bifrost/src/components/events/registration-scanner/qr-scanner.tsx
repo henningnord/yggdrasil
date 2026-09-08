@@ -1,6 +1,7 @@
 "use client";
 
 import { Scanner, type ScannerErrorKind } from "@yudiel/react-qr-scanner";
+import type * as React from "react";
 import { toast } from "sonner";
 
 const ERROR_MESSAGES: Record<ScannerErrorKind, string> = {
@@ -18,8 +19,10 @@ const ERROR_MESSAGES: Record<ScannerErrorKind, string> = {
 
 export default function QRScannerControlled({
 	onDecodedAction,
+	children,
 }: Readonly<{
 	onDecodedAction: (text: string) => void;
+	children?: React.ReactNode;
 }>) {
 	return (
 		<div className="grid max-w-[480px] gap-2">
@@ -37,7 +40,9 @@ export default function QRScannerControlled({
 					if (value) onDecodedAction(value);
 				}}
 				onError={(error) => toast.error(ERROR_MESSAGES[error.kind])}
-			/>
+			>
+				{children}
+			</Scanner>
 		</div>
 	);
 }

@@ -177,7 +177,10 @@ export function Registrations({
 						Venteliste
 					</TabsTrigger>
 				</TabsList>
-				<QRScannerDialog />
+				<QRScannerDialog
+					registered={registrations.registered ?? []}
+					waitlist={registrations.waitlist ?? []}
+				/>
 			</div>
 			<TabsContent value="registered">
 				<div className="my-2 flex flex-wrap items-center justify-between border-b">
